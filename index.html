@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="藝起境界影像工作室 - 融合傳統民俗信仰美學與現代專業攝錄影技術，提供廟會活動紀錄、商業影片、人像寫真與婚禮紀錄等頂級影像創作服務。">
+    <title>藝起境界影像工作室 | ERAPS PHOTOGRAPH STUDIO</title>
+    <!-- Google Fonts: Noto Serif TC (用於標題與書法氛圍) & Noto Sans TC (用於內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- 背景微動畫粒子與水墨煙霧特效 -->
+    <div class="ink-overlay"></div>
+    <div class="smoke-effect"></div>
+
+    <!-- 頂部導覽列 -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#hero" class="logo-area">
+                <div class="logo-wrapper">
+                    <!-- 若 logo.png 尚未載入，顯示精美備用 SVG -->
+                    <img src="assets/logo.jpg" alt="藝起境界 Logo" id="site-logo" onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';">
+                    <div id="logo-fallback" class="logo-fallback-design" style="display:none;">
+                        <svg viewBox="0 0 100 100" class="logo-svg">
+                            <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="2" fill="none" />
+                            <circle cx="50" cy="50" r="30" stroke="#d4af37" stroke-width="1" stroke-dasharray="5,3" fill="none" />
+                            <path d="M 35,50 Q 50,30 65,50 Q 50,70 35,50" stroke="#d4af37" stroke-width="2" fill="none" />
+                            <circle cx="50" cy="50" r="8" fill="#d4af37" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-name">藝起境界</span>
+                    <span class="brand-sub">影像工作室</span>
+                </div>
+            </a>
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="#hero"><span class="nav-num">01.</span>極致開篇</a></li>
+                    <li><a href="#philosophy"><span class="nav-num">02.</span>品牌理念</a></li>
+                    <li><a href="#portfolio"><span class="nav-num">03.</span>作品欣賞</a></li>
+                    <li><a href="#services"><span class="nav-num">04.</span>服務方案</a></li>
+                    <li><a href="#contact"><span class="nav-num">05.</span>預約諮詢</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-nav-toggle" aria-label="切換選單">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 英雄開場區 -->
+    <section id="hero" class="hero-section">
+        <div class="hero-bg-media">
+            <!-- 這裡可以放精美影片背景，目前先使用高質感黑金漸層與動畫替代 -->
+            <div class="hero-gradient-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="plaque-container">
+                <!-- 若黑金匾額圖檔 plaque.png 尚未載入，顯示純 CSS 設計的匾額 -->
+                <img src="assets/plaque.jpg" alt="藝起境界影像工作室 匾額" class="plaque-img" onerror="this.style.display='none'; document.getElementById('plaque-fallback').style.display='flex';">
+                <div id="plaque-fallback" class="plaque-fallback-design" style="display:none;">
+                    <div class="plaque-border-outer">
+                        <div class="plaque-border-inner">
+                            <span class="plaque-side-text left-side">火鍋攝影工作室 敬賀</span>
+                            <div class="plaque-center-text">
+                                <h1 class="plaque-title">藝起境界</h1>
+                                <p class="plaque-subtitle">影像工作室</p>
+                            </div>
+                            <span class="plaque-side-text right-side">歲次丙午年五月吉日</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="hero-tagline">「以鏡頭傳承信仰，用影像跨越境界」</p>
+            <a href="#philosophy" class="scroll-indicator">
+                <span class="scroll-text">點擊探索品牌理念</span>
+                <div class="scroll-arrow">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 品牌理念區 -->
+    <section id="philosophy" class="section-padding philosophy-section">
+        <div class="container">
+            <div class="section-title-wrap">
+                <span class="subtitle-eng">PHILOSOPHY</span>
+                <h2 class="section-title">品牌理念與文化底蘊</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="philosophy-grid">
+                <div class="philosophy-image-container">
+                    <!-- 展示 logo 介紹圖 intro.png -->
+                    <img src="assets/intro.jpg" alt="品牌設計理念" class="intro-img" onerror="this.style.display='none'; document.getElementById('intro-fallback').style.display='block';">
+                    <div id="intro-fallback" class="intro-fallback-card" style="display:none;">
+                        <div class="fallback-logo-circle">
+                            <svg viewBox="0 0 100 100" class="logo-large-svg">
+                                <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="2" fill="none" />
+                                <circle cx="50" cy="50" r="38" stroke="#d4af37" stroke-width="0.5" stroke-dasharray="3,3" fill="none" />
+                                <!-- 象徵相機、嗩吶與火尖槍的抽象線條 -->
+                                <path d="M 50,20 L 50,80 M 20,50 L 80,50" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                                <circle cx="50" cy="50" r="15" stroke="#d4af37" stroke-width="2" fill="none" />
+                                <path d="M 32,32 L 68,68 M 68,32 L 32,68" stroke="#d4af37" stroke-width="1.5" />
+                            </svg>
+                        </div>
+                        <p class="fallback-logo-caption">ERAPS PHOTOGRAPH STUDIO</p>
+                    </div>
+                </div>
+                <div class="philosophy-text-container">
+                    <div class="philosophy-block">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <div class="philosophy-info">
+                            <h3>現代專業攝影技術</h3>
+                            <p>在「ERAPS」的鏡頭之下，我們捕捉光影的細緻變化。使用業界頂尖攝錄影器材，以極致的畫質與運鏡，將每一個轉瞬即逝的瞬間凝結成永恆的視覺藝術。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="philosophy-block">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-gong"></i>
+                        </div>
+                        <div class="philosophy-info">
+                            <h3>傳統民俗信仰傳承</h3>
+                            <p>融合<strong>「嗩吶」</strong>的喧囂樂音、<strong>「火尖槍」</strong>的威武火光與<strong>《春秋》</strong>的忠義正氣。我們深耕台灣廟會文化與地方信仰，以虔誠與尊敬之心，將傳統陣頭與儀式的震撼力，轉化為具備國際視野的史詩影像。</p>
+                        </div>
+                    </div>
+
+                    <div class="philosophy-block">
+                        <div class="icon-box">
+                            <i class="fa-solid fa-paintbrush"></i>
+                        </div>
+                        <div class="philosophy-info">
+                            <h3>東方書法美學底蘊</h3>
+                            <p>以<strong>「草書筆法」</strong>寫下的「藝起境界」，展現流暢奔放的東方線條美學。我們的影像風格如同書法一般，有著起承轉合的力道與韻律，賦予作品獨一無二的文化特色與識別度。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品欣賞區 -->
+    <section id="portfolio" class="section-padding portfolio-section">
+        <div class="container">
+            <div class="section-title-wrap text-center">
+                <span class="subtitle-eng">PORTFOLIO</span>
+                <h2 class="section-title">精選影像作品</h2>
+                <div class="title-line center-line"></div>
+            </div>
+
+            <!-- 作品分類篩選按鈕 -->
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">全部作品</button>
+                <button class="filter-btn" data-filter="temple">民俗信仰 / 廟會繞境</button>
+                <button class="filter-btn" data-filter="commercial">商業影片 / 紀錄片</button>
+                <button class="filter-btn" data-filter="portrait">人像寫真 / 藝術照</button>
+                <button class="filter-btn" data-filter="wedding">婚禮紀錄 / 儀式</button>
+            </div>
+
+            <!-- 作品藝廊網格 -->
+            <div class="portfolio-grid">
+                <!-- 作品項目 1：民俗 -->
+                <div class="portfolio-item temple" data-title="神將降臨 | 官將首之美" data-desc="深入紀錄台灣傳統陣頭官將首的威儀與信仰魅力，結合極致慢動作與煙霧效果。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio1.jpg" alt="官將首之美" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">民俗信仰 / 廟會繞境</span>
+                                <h4 class="item-title">神將降臨 | 官將首之美</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品項目 2：商業 -->
+                <div class="portfolio-item commercial" data-title="匠心獨運 | 傳統手藝人紀錄片" data-desc="為在地木雕師傅拍攝的商業紀錄短片，刻畫一刀一劃間的專注與靈魂。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio2.jpg" alt="傳統手藝人紀錄片" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">商業影片 / 紀錄片</span>
+                                <h4 class="item-title">匠心獨運 | 傳統手藝人紀錄片</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品項目 3：民俗 -->
+                <div class="portfolio-item temple" data-title="烈火洗禮 | 迎神轎吃炮" data-desc="震撼人心的神轎吃炮現場，火光、煙霧與信仰力量交織的史詩瞬間。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio3.jpg" alt="迎神轎吃炮" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">民俗信仰 / 廟會繞境</span>
+                                <h4 class="item-title">烈火洗禮 | 迎神轎吃炮</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品項目 4：人像 -->
+                <div class="portfolio-item portrait" data-title="東方幽蘭 | 復古旗袍寫真" data-desc="在古色古香的舊宅中，以冷暖對比的光影襯托中式旗袍的古典與典雅。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio4.jpg" alt="復古旗袍寫真" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">人像寫真 / 藝術照</span>
+                                <h4 class="item-title">東方幽蘭 | 復古旗袍寫真</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品項目 5：婚禮 -->
+                <div class="portfolio-item wedding" data-title="喜結良緣 | 傳統閩南婚禮" data-desc="紀錄新人在傳統四合院中舉行的古禮婚儀，洋溢家族溫情與喜慶紅色。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio5.jpg" alt="傳統閩南婚禮" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">婚禮紀錄 / 儀式</span>
+                                <h4 class="item-title">喜結良緣 | 傳統閩南婚禮</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 作品項目 6：商業 -->
+                <div class="portfolio-item commercial" data-title="逆風奔跑 | 運動品牌形象片" data-desc="以高速攝影與強烈動態運鏡，詮釋運動員在雨中堅持訓練的熱血張力。">
+                    <div class="item-inner">
+                        <img src="assets/images/portfolio6.jpg" alt="運動品牌形象片" class="portfolio-img">
+                        <div class="item-overlay">
+                            <div class="item-info">
+                                <span class="item-category">商業影片 / 紀錄片</span>
+                                <h4 class="item-title">逆風奔跑 | 運動品牌形象片</h4>
+                                <span class="view-btn"><i class="fa-solid fa-magnifying-glass-plus"></i> 點擊放大</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服務方案與流程區 -->
+    <section id="services" class="section-padding services-section">
+        <div class="container">
+            <div class="section-title-wrap">
+                <span class="subtitle-eng">SERVICES</span>
+                <h2 class="section-title">影像服務方案</h2>
+                <div class="title-line"></div>
+            </div>
+
+            <div class="services-grid">
+                <!-- 方案 1 -->
+                <div class="service-card">
+                    <div class="card-badge">最熱門</div>
+                    <div class="service-icon"><i class="fa-solid fa-fire"></i></div>
+                    <h3>廟會民俗紀錄方案</h3>
+                    <p class="service-price">NT$ 28,000 起</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> 專業雙機攝錄影（雙向捕捉）</li>
+                        <li><i class="fa-solid fa-check"></i> 空拍機高空環繞視野（法規許可區）</li>
+                        <li><i class="fa-solid fa-check"></i> 5分鐘大氣電影質感精華剪輯</li>
+                        <li><i class="fa-solid fa-check"></i> 全程儀式 / 繞境亮點照片 200+ 張</li>
+                        <li><i class="fa-solid fa-check"></i> 專屬設計黑金紀念隨身碟交付</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">預約諮詢</a>
+                </div>
+
+                <!-- 方案 2 -->
+                <div class="service-card featured">
+                    <div class="service-icon"><i class="fa-solid fa-film"></i></div>
+                    <h3>商業形象影片 / 紀錄片</h3>
+                    <p class="service-price">客製化報價</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> 劇本企劃、分鏡設計與腳本編寫</li>
+                        <li><i class="fa-solid fa-check"></i> 電影級 4K/8K 攝影設備拍攝</li>
+                        <li><i class="fa-solid fa-check"></i> 專業收音、燈光設計與現場調度</li>
+                        <li><i class="fa-solid fa-check"></i> 專業調色（Color Grading）及音效設計</li>
+                        <li><i class="fa-solid fa-check"></i> 交付 30s 廣告預告 + 主影片</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-solid">了解細節</a>
+                </div>
+
+                <!-- 方案 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-camera"></i></div>
+                    <h3>個人 / 藝術寫真方案</h3>
+                    <p class="service-price">NT$ 12,000 起</p>
+                    <ul class="service-features">
+                        <li><i class="fa-solid fa-check"></i> 單人戶外或棚內情境攝影（3小時）</li>
+                        <li><i class="fa-solid fa-check"></i> 中式古風 / 現代風格專屬造型建議</li>
+                        <li><i class="fa-solid fa-check"></i> 精修照片 20 張（含水墨書法排版）</li>
+                        <li><i class="fa-solid fa-check"></i> 所有拍攝毛片全贈（電子檔）</li>
+                        <li><i class="fa-solid fa-check"></i> A4 高級藝術相紙相片 1 張</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline">預約諮詢</a>
+                </div>
+            </div>
+
+            <!-- 服務流程 -->
+            <div class="process-wrap">
+                <h3 class="process-title text-center">影像創作服務流程</h3>
+                <div class="process-timeline">
+                    <div class="process-step">
+                        <div class="step-number">01</div>
+                        <h4>線上預約諮詢</h4>
+                        <p>填寫表單或透過社群軟體預約，交流拍攝構想與期望風格。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">02</div>
+                        <h4>企劃與腳本溝通</h4>
+                        <p>雙方確認拍攝大綱、時間場景，並提供專業的分鏡腳本建議。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">03</div>
+                        <h4>現場執行拍攝</h4>
+                        <p>專業團隊攜帶頂級設備抵達現場，嚴格執行預定的拍攝計畫。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">04</div>
+                        <h4>後期精修與剪輯</h4>
+                        <p>進行影像調色、音效合成與剪輯，精準呈現東方美學張力。</p>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">05</div>
+                        <h4>極致成品交付</h4>
+                        <p>提供雲端高速下載連結或實體珍藏隨身碟，完美呈獻影像成品。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 預約聯絡區 -->
+    <section id="contact" class="section-padding contact-section">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info-side">
+                    <div class="section-title-wrap">
+                        <span class="subtitle-eng">CONTACT</span>
+                        <h2 class="section-title">與我們聯絡，<br>一同跨越影像邊界</h2>
+                        <div class="title-line"></div>
+                    </div>
+                    <p class="contact-desc">無論您是廟宇主事、品牌主，或是渴望擁有一套獨特寫真的創作者，歡迎隨時與我們展開對話。我們的影像，將為您的故事注入靈魂。</p>
+                    
+                    <div class="contact-details">
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div>
+                                <h5>工作室地址</h5>
+                                <p>台灣（南部地區為主 / 全台均有服務）</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-phone"></i></div>
+                            <div>
+                                <h5>預約專線</h5>
+                                <p>+886 987 654 321</p>
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="detail-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <h5>電子信箱</h5>
+                                <p>service@erapsphotostudio.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links-title">追蹤我們的創作軌跡</div>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="Line"><i class="fa-brands fa-line"></i></a>
+                    </div>
+                </div>
+
+                <div class="contact-form-side">
+                    <form id="appointment-form" class="contact-form">
+                        <h3 class="form-title">線上預約諮詢表單</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">您的姓名 *</label>
+                                <input type="text" id="name" required placeholder="請輸入姓名">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">聯絡電話 *</label>
+                                <input type="tel" id="phone" required placeholder="請輸入電話號碼">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">電子信箱</label>
+                                <input type="email" id="email" placeholder="請輸入您的 Email">
+                            </div>
+                            <div class="form-group">
+                                <label for="service-type">需求服務項目 *</label>
+                                <div class="select-wrapper">
+                                    <select id="service-type" required>
+                                        <option value="" disabled selected>請選擇服務</option>
+                                        <option value="temple">廟會民俗紀錄方案</option>
+                                        <option value="commercial">商業形象影片 / 紀錄片</option>
+                                        <option value="portrait">個人 / 藝術寫真方案</option>
+                                        <option value="wedding">婚禮紀錄 / 儀式</option>
+                                        <option value="other">其他客製化需求</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-date">預計拍攝日期 / 檔期</label>
+                            <input type="date" id="event-date">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">需求詳述與備註 *</label>
+                            <textarea id="message" rows="5" required placeholder="請簡單告訴我們您的預計拍攝地點、活動內容、期望影片長度或風格需求..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-solid btn-full">
+                            <span>送出諮詢表單</span> <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        <div id="form-message" class="form-response"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+        <div class="container text-center">
+            <div class="footer-logo-wrap">
+                <svg viewBox="0 0 100 100" class="footer-logo-svg">
+                    <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="1.5" fill="none" opacity="0.6" />
+                    <circle cx="50" cy="50" r="12" stroke="#d4af37" stroke-width="1.5" fill="none" />
+                </svg>
+                <div class="footer-brand">藝起境界</div>
+                <div class="footer-sub">ERAPS PHOTOGRAPH STUDIO</div>
+            </div>
+            <p class="copyright">&copy; 2026 藝起境界影像工作室 版權所有。保留一切權利。</p>
+            <p class="designer-credits">
+                設計合作致敬：火鍋攝影工作室 x 還好HIHOW設計
+            </p>
+        </div>
+    </footer>
+
+    <!-- 高質感作品燈箱 Lightbox -->
+    <div id="portfolio-lightbox" class="lightbox">
+        <span class="lightbox-close"><i class="fa-solid fa-xmark"></i></span>
+        <div class="lightbox-content-wrap">
+            <div class="lightbox-media-container">
+                <img id="lightbox-img" src="" alt="放大作品">
+                <!-- 預留影片播放 -->
+                <div id="lightbox-video-container" style="display:none;"></div>
+                <button class="lightbox-nav prev-btn" aria-label="上一張"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="lightbox-nav next-btn" aria-label="下一張"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="lightbox-info-panel">
+                <span class="lightbox-category">分類</span>
+                <h3 class="lightbox-title">作品標題</h3>
+                <p class="lightbox-desc">詳細說明文字</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/script.js"></script>
+</body>
+</html>
