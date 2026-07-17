@@ -1112,8 +1112,8 @@ body {
     box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
 }
 
-/* 右側表單 */
-.contact-form-side {
+/* 右側社群諮詢區 */
+.contact-social-side {
     background: var(--bg-secondary);
     border: 1px solid rgba(212, 175, 55, 0.08);
     border-radius: 4px;
@@ -1121,7 +1121,7 @@ body {
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
 }
 
-.form-title {
+.social-side-title {
     font-family: var(--font-serif);
     font-size: 1.4rem;
     color: var(--text-main);
@@ -1131,100 +1131,142 @@ body {
     line-height: 1.2;
 }
 
-.form-row {
+/* 諮詢卡片基礎樣式 */
+.chat-card {
     display: flex;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.form-group {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    font-size: 0.85rem;
-    color: var(--text-sub);
-    font-weight: 500;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
+    align-items: center;
+    text-decoration: none;
+    padding: 22px 25px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.12);
     background: var(--bg-tertiary);
-    border: 1px solid rgba(212, 175, 55, 0.15);
-    border-radius: 2px;
-    padding: 12px 15px;
     color: var(--text-main);
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
     transition: var(--transition-smooth);
-    width: 100%;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
-    background: rgba(212, 175, 55, 0.01);
-}
-
-/* 下拉選單外觀調整 */
-.select-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-.select-wrapper::after {
-    content: '\f107';
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    position: absolute;
-    right: 15px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--gold);
-    pointer-events: none;
-    font-size: 0.9rem;
-}
-
-.form-group select {
-    appearance: none;
-    -webkit-appearance: none;
-    padding-right: 40px;
-}
-
-/* 日期選擇框美化 */
-.form-group input[type="date"]::-webkit-calendar-picker-indicator {
-    filter: invert(0.85) sepia(1) saturate(5) hue-rotate(355deg); /* 使日曆圖示呈現金色/黃色調 */
     cursor: pointer;
+    position: relative;
+    overflow: hidden;
 }
 
-.form-response {
+.chat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: transparent;
+    transition: var(--transition-smooth);
+}
+
+/* LINE卡片特別突顯 (主推) */
+.line-card {
+    margin-bottom: 20px;
+    border-color: rgba(6, 199, 85, 0.3);
+    box-shadow: 0 4px 15px rgba(6, 199, 85, 0.03);
+    background: radial-gradient(circle at 100% 100%, rgba(6, 199, 85, 0.02) 0%, var(--bg-tertiary) 80%);
+}
+
+.line-card::before {
+    background: #06C755;
+}
+
+.line-card:hover {
+    border-color: #06C755;
+    box-shadow: 0 10px 30px rgba(6, 199, 85, 0.1);
+    background: radial-gradient(circle at 100% 100%, rgba(6, 199, 85, 0.05) 0%, var(--bg-tertiary) 80%);
+}
+
+/* 社群網格 (2x2) */
+.social-chat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.social-chat-grid .chat-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+.social-chat-grid .chat-card::before {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+}
+
+/* 各社群卡片獨特邊框與懸停顏色 */
+.ig-card::before { background: #E1306C; }
+.ig-card:hover { border-color: rgba(225, 48, 108, 0.6); box-shadow: 0 10px 25px rgba(225, 48, 108, 0.08); }
+
+.fb-card::before { background: #1877F2; }
+.fb-card:hover { border-color: rgba(24, 119, 242, 0.6); box-shadow: 0 10px 25px rgba(24, 119, 242, 0.08); }
+
+.yt-card::before { background: #FF0000; }
+.yt-card:hover { border-color: rgba(255, 0, 0, 0.6); box-shadow: 0 10px 25px rgba(255, 0, 0, 0.08); }
+
+.tiktok-card::before { background: #00f2fe; }
+.tiktok-card:hover { border-color: rgba(0, 242, 254, 0.6); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.08); }
+
+/* 卡片內部元素 */
+.chat-card-icon {
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+}
+
+.line-card .chat-card-icon { color: #06C755; }
+.ig-card .chat-card-icon { color: #E1306C; }
+.fb-card .chat-card-icon { color: #1877F2; }
+.yt-card .chat-card-icon { color: #FF0000; }
+.tiktok-card .chat-card-icon { color: #f5f5f7; }
+
+.chat-card:hover .chat-card-icon {
+    transform: scale(1.1);
+}
+
+.chat-card-info {
+    margin-left: 20px;
+    flex-grow: 1;
+}
+
+.social-chat-grid .chat-card-info {
+    margin-left: 0;
     margin-top: 15px;
-    padding: 10px;
-    font-size: 0.85rem;
-    border-radius: 2px;
-    display: none;
 }
 
-.form-response.success {
-    display: block;
-    background: rgba(40, 167, 69, 0.1);
-    border: 1px solid #28a745;
-    color: #28a745;
+.chat-card-info h4 {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 5px;
+    transition: var(--transition-smooth);
 }
 
-.form-response.error {
-    display: block;
-    background: rgba(220, 53, 69, 0.1);
-    border: 1px solid #dc3545;
-    color: #dc3545;
+.chat-card:hover .chat-card-info h4 {
+    color: var(--gold-light);
+}
+
+.chat-card-info p {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    line-height: 1.4;
+}
+
+.chat-card-arrow {
+    font-size: 1rem;
+    color: var(--text-sub);
+    transition: var(--transition-smooth);
+    margin-left: 15px;
+}
+
+.chat-card:hover .chat-card-arrow {
+    color: var(--gold);
+    transform: translateX(3px);
 }
 
 /* ==========================================================================
@@ -1672,12 +1714,11 @@ body {
         padding: 40px 25px;
     }
 
-    .contact-form-side {
+    .contact-social-side {
         padding: 30px 20px;
     }
 
-    .form-row {
-        flex-direction: column;
-        gap: 0;
+    .social-chat-grid {
+        grid-template-columns: 1fr;
     }
 }

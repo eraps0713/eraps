@@ -191,47 +191,49 @@ document.addEventListener('DOMContentLoaded', () => {
     const appointmentForm = document.getElementById('appointment-form');
     const formMessage = document.getElementById('form-message');
 
-    appointmentForm.addEventListener('submit', (e) => {
-        e.preventDefault(); // 阻止瀏覽器預設的重整頁面行為
+    if (appointmentForm) {
+        appointmentForm.addEventListener('submit', (e) => {
+            e.preventDefault(); // 阻止瀏覽器預設的重整頁面行為
 
-        // 取得表單欄位資料
-        const name = document.getElementById('name').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const serviceType = document.getElementById('service-type').value;
-        const message = document.getElementById('message').value.trim();
+            // 取得表單欄位資料
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const serviceType = document.getElementById('service-type').value;
+            const message = document.getElementById('message').value.trim();
 
-        // 顯示送出中狀態
-        const submitBtn = appointmentForm.querySelector('button[type="submit"]');
-        const originalBtnHTML = submitBtn.innerHTML;
-        submitBtn.innerHTML = `<span>處理中...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
-        submitBtn.disabled = true;
+            // 顯示送出中狀態
+            const submitBtn = appointmentForm.querySelector('button[type="submit"]');
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.innerHTML = `<span>處理中...</span> <i class="fa-solid fa-spinner fa-spin"></i>`;
+            submitBtn.disabled = true;
 
-        // 模擬伺服器傳送延遲 (1.5 秒)
-        setTimeout(() => {
-            // 重設按鈕狀態
-            submitBtn.innerHTML = originalBtnHTML;
-            submitBtn.disabled = false;
-
-            if (name && phone && serviceType && message) {
-                // 成功回覆
-                formMessage.textContent = `感謝您的諮詢，${name}！我們已收到您的需求，將會盡速指派專人與您聯絡。`;
-                formMessage.className = 'form-response success';
-                
-                // 重設表單
-                appointmentForm.reset();
-            } else {
-                // 失敗回覆
-                formMessage.textContent = '請填寫所有必填欄位 (*)。';
-                formMessage.className = 'form-response error';
-            }
-
-            // 5 秒後自動隱藏訊息
+            // 模擬伺服器傳送延遲 (1.5 秒)
             setTimeout(() => {
-                formMessage.style.display = 'none';
-            }, 6000);
-            
-        }, 1500);
-    });
+                // 重設按鈕狀態
+                submitBtn.innerHTML = originalBtnHTML;
+                submitBtn.disabled = false;
+
+                if (name && phone && serviceType && message) {
+                    // 成功回覆
+                    formMessage.textContent = `感謝您的諮詢，${name}！我們已收到您的需求，將會盡速指派專人與您聯絡。`;
+                    formMessage.className = 'form-response success';
+                    
+                    // 重設表單
+                    appointmentForm.reset();
+                } else {
+                    // 失敗回覆
+                    formMessage.textContent = '請填寫所有必填欄位 (*)。';
+                    formMessage.className = 'form-response error';
+                }
+
+                // 5 秒後自動隱藏訊息
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 6000);
+                
+            }, 1500);
+        });
+    }
 
 });
