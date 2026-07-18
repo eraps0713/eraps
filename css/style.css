@@ -1245,60 +1245,24 @@ body {
     margin-top: 35px;
 }
 
-.portfolio-channels-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.portfolio-channel-card {
+.portfolio-channels-list {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    padding: 14px 10px;
-    border-radius: 4px;
-    border: 1px solid rgba(212, 175, 55, 0.12);
-    background: var(--bg-tertiary);
-    color: var(--text-main);
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    transition: var(--transition-smooth);
-    cursor: pointer;
+    flex-direction: column;
+    gap: 15px;
 }
 
-.portfolio-channel-card i {
-    font-size: 1.1rem;
-    transition: var(--transition-smooth);
-}
+/* 各作品平台的 hover 框線與背景 */
+.yt-card::before { background: #FF0000; }
+.yt-card:hover { border-color: rgba(255, 0, 0, 0.6); box-shadow: 0 10px 25px rgba(255, 0, 0, 0.08); }
+.yt-card .chat-card-icon { color: #FF0000; }
 
-.portfolio-channel-card span {
-    transition: var(--transition-smooth);
-}
+.tiktok-card::before { background: #00f2fe; }
+.tiktok-card:hover { border-color: rgba(0, 242, 254, 0.6); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.08); }
+.tiktok-card .chat-card-icon { color: #f5f5f7; }
 
-.portfolio-channel-card:hover {
-    transform: translateY(-3px);
-    color: var(--gold-light);
-}
-
-.yt-card-sm:hover {
-    border-color: rgba(255, 0, 0, 0.6);
-    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.08);
-}
-.yt-card-sm:hover i { color: #FF0000; }
-
-.tiktok-card-sm:hover {
-    border-color: rgba(0, 242, 254, 0.6);
-    box-shadow: 0 8px 20px rgba(0, 242, 254, 0.08);
-}
-.tiktok-card-sm:hover i { color: #00f2fe; }
-
-.fb-card-sm:hover {
-    border-color: rgba(24, 119, 242, 0.6);
-    box-shadow: 0 8px 20px rgba(24, 119, 242, 0.08);
-}
-.fb-card-sm:hover i { color: #1877F2; }
+.fb-card::before { background: #1877F2; }
+.fb-card:hover { border-color: rgba(24, 119, 242, 0.6); box-shadow: 0 10px 25px rgba(24, 119, 242, 0.08); }
+.fb-card .chat-card-icon { color: #1877F2; }
 
 /* ==========================================================================
    頁尾 (Footer)
@@ -2013,9 +1977,5 @@ body {
 
     .contact-social-side {
         padding: 30px 20px;
-    }
-
-    .portfolio-channels-grid {
-        grid-template-columns: 1fr;
     }
 }
