@@ -353,11 +353,22 @@ document.addEventListener('DOMContentLoaded', () => {
                     typeText = '民俗繞境攝錄';
                 }
 
+                let noteHTML = '';
+                if (event.note) {
+                    noteHTML = `
+                        <div class="event-item-note" style="margin-top: 8px; font-size: 0.8rem; color: var(--text-sub); display: flex; align-items: flex-start; gap: 8px; border-top: 1px dashed rgba(212, 175, 55, 0.15); padding-top: 8px;">
+                            <i class="fa-solid fa-circle-info" style="color: var(--gold); margin-top: 2px;"></i>
+                            <span>備註：${event.note}</span>
+                        </div>
+                    `;
+                }
+
                 eventItem.innerHTML = `
                     <div class="event-item-title">${event.title}</div>
                     <div class="event-item-time">
                         <i class="fa-solid ${iconClass}"></i> <span>${typeText} | ${event.time}</span>
                     </div>
+                    ${noteHTML}
                 `;
                 eventListContainer.appendChild(eventItem);
             });
@@ -430,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const typeRaw = cols[1].trim();  // 預約類型
                     const title = cols[2].trim(); // 行程名稱
                     const time = cols[3].trim();  // 拍攝時間
+                    const note = cols[4] ? cols[4].trim() : ''; // 備註
                     
                     // 將中文下拉選單值或英文代碼轉換為對應樣式
                     let type = 'booked';
@@ -443,7 +455,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         if (!tempEvents[date]) {
                             tempEvents[date] = [];
                         }
-                        tempEvents[date].push({ type, title, time });
+                        tempEvents[date].push({ type, title, time, note });
                     }
                 }
             }
