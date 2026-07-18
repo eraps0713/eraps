@@ -236,4 +236,259 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // ==========================================================================
+    // 6. 行事曆主邏輯 (Calendar System)
+    // ==========================================================================
+    const monthYearText = document.getElementById('calendar-month-year');
+    const calendarDaysContainer = document.getElementById('calendar-days');
+    const prevMonthBtn = document.getElementById('prev-month-btn');
+    const nextMonthBtn = document.getElementById('next-month-btn');
+    const selectedDateTitle = document.getElementById('selected-date-title');
+    const eventListContainer = document.getElementById('event-list-container');
+
+    // 預設與備用行程資料 (當 Google 試算表尚未設定或載入失敗時使用)
+    const backupEvents = {
+        '2026-07-02': [{ type: 'booked', title: '傳統中式婚禮紀錄 - 板橋林家花園', time: '08:00 - 16:00' }],
+        '2026-07-05': [{ type: 'temple', title: '新莊地藏庵大眾爺繞境紀錄攝錄', time: '13:00 - 22:00' }],
+        '2026-07-11': [{ type: 'booked', title: '商業形象影片拍攝 - 品牌形象宣傳', time: '10:00 - 18:00' }],
+        '2026-07-16': [{ type: 'temple', title: '南鯤鯓代天府進香祭典全程攝錄', time: '09:00 - 18:00' }],
+        '2026-07-19': [{ type: 'booked', title: '個人藝術寫真拍攝 - 中式旗袍棚拍', time: '13:00 - 17:00' }],
+        '2026-07-25': [{ type: 'temple', title: '北港朝天宮天上聖母出巡攝錄', time: '08:00 - 22:00' }],
+        '2026-08-01': [{ type: 'booked', title: '短影音創作拍攝 - 社群短影音企劃', time: '14:00 - 18:00' }],
+        '2026-08-08': [{ type: 'booked', title: '父親節全家福藝術照拍攝', time: '09:00 - 15:00' }],
+        '2026-08-15': [{ type: 'temple', title: '基隆中元祭放水燈儀式紀錄攝錄', time: '18:00 - 23:30' }],
+        '2026-08-22': [{ type: 'booked', title: '廟宇神尊雕刻與開光大典紀錄', time: '09:00 - 17:00' }]
+    };
+
+    let calendarEvents = { ...backupEvents };
+
+    // ==========================================================================
+    // 您的 Google 試算表發布連結
+    // 請參閱教學將您的 Google 試算表發布為「分頁鍵分隔值 (.tsv)」格式，並將網址貼在下方：
+    // ==========================================================================
+    const googleSheetTsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRmZw7kG2dezIO6tY8OIhJwIakEos9e_BRKWrQ0yBZvuJudtAOPGCVejUD-wB4HQi1uXfbfoKD6lEm0/pub?output=tsv'; // 例如：'https://docs.google.com/spreadsheets/d/e/.../pub?output=tsv'
+
+    let currentYear = 2026;
+    let currentMonth = 6; // 6 代表 7 月
+
+    const renderCalendar = (year, month) => {
+        // 清空舊的日曆單元格
+        calendarDaysContainer.innerHTML = '';
+        
+        // 更新上方標題
+        const monthNames = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+        monthYearText.textContent = `${year} 年 ${monthNames[month]} 月`;
+
+        // 取得該月第一天是星期幾
+        const firstDayIndex = new Date(year, month, 1).getDay();
+        
+        // 取得該月總共有幾天
+        const totalDays = new Date(year, month + 1, 0).getDate();
+
+        // 填充該月第一天之前的空白格子
+        for (let i = 0; i < firstDayIndex; i++) {
+            const emptyCell = document.createElement('div');
+            emptyCell.className = 'calendar-day-cell empty';
+            calendarDaysContainer.appendChild(emptyCell);
+        }
+
+        // 填充該月的所有天數
+        for (let day = 1; day <= totalDays; day++) {
+            const dayCell = document.createElement('div');
+            dayCell.className = 'calendar-day-cell';
+            dayCell.textContent = day;
+
+            // 格式化日期字串 'YYYY-MM-DD'
+            const formattedMonth = String(month + 1).padStart(2, '0');
+            const formattedDay = String(day).padStart(2, '0');
+            const dateStr = `${year}-${formattedMonth}-${formattedDay}`;
+
+            // 檢查今天是否為當前日期
+            const today = new Date();
+            if (day === today.getDate() && month === today.getMonth() && year === today.getFullYear()) {
+                dayCell.classList.add('today');
+            }
+
+            // 檢查該日期是否有行程
+            if (calendarEvents[dateStr] && calendarEvents[dateStr].length > 0) {
+                const eventType = calendarEvents[dateStr][0].type;
+                const dot = document.createElement('span');
+                dot.className = `event-dot-indicator ${eventType}`;
+                dayCell.appendChild(dot);
+            }
+
+            // 點擊日期單元格事件
+            dayCell.addEventListener('click', () => {
+                // 移除舊的選取狀態，並將此單元格設為 active
+                document.querySelectorAll('.calendar-day-cell').forEach(cell => cell.classList.remove('active'));
+                dayCell.classList.add('active');
+                
+                // 載入當天行程
+                showDateEvents(dateStr, year, month + 1, day);
+            });
+
+            calendarDaysContainer.appendChild(dayCell);
+        }
+    };
+
+    // 渲染行程面板內容
+    const showDateEvents = (dateStr, year, month, day) => {
+        selectedDateTitle.textContent = `${year} 年 ${month} 月 ${day} 日`;
+        eventListContainer.innerHTML = '';
+
+        const events = calendarEvents[dateStr];
+
+        if (events && events.length > 0) {
+            events.forEach(event => {
+                const eventItem = document.createElement('div');
+                eventItem.className = `event-item ${event.type}`;
+                
+                let iconClass = 'fa-calendar';
+                let typeText = '已預約';
+                if (event.type === 'booked') {
+                    iconClass = 'fa-camera-retro';
+                    typeText = '已預約檔期';
+                } else if (event.type === 'temple') {
+                    iconClass = 'fa-place-of-worship';
+                    typeText = '民俗繞境攝錄';
+                }
+
+                eventItem.innerHTML = `
+                    <div class="event-item-title">${event.title}</div>
+                    <div class="event-item-time">
+                        <i class="fa-solid ${iconClass}"></i> <span>${typeText} | ${event.time}</span>
+                    </div>
+                `;
+                eventListContainer.appendChild(eventItem);
+            });
+        } else {
+            // 沒有行程，顯示有空檔
+            const freeItem = document.createElement('div');
+            freeItem.className = 'event-item free';
+            freeItem.innerHTML = `
+                <div class="event-item-title">當日尚有預約空檔</div>
+                <div class="event-item-time">
+                    <i class="fa-solid fa-circle-check" style="color: #28a745;"></i> <span>歡迎透過 LINE 或 IG 聯絡我們預約！</span>
+                </div>
+            `;
+            eventListContainer.appendChild(freeItem);
+        }
+    };
+
+    // 預設選取今天行程
+    const triggerDefaultDateSelection = () => {
+        const today = new Date();
+        if (today.getFullYear() === currentYear && today.getMonth() === currentMonth) {
+            setTimeout(() => {
+                const cells = document.querySelectorAll('.calendar-day-cell:not(.empty)');
+                cells.forEach(cell => {
+                    if (parseInt(cell.textContent) === today.getDate()) {
+                        cell.click();
+                    }
+                });
+            }, 100);
+        } else {
+            selectedDateTitle.textContent = '請點選日期查看行程';
+            eventListContainer.innerHTML = `
+                <div class="event-item" style="border-left-color: #555;">
+                    <div class="event-item-title">請選擇月曆中的日期</div>
+                    <div class="event-item-time">
+                        <i class="fa-solid fa-mouse-pointer"></i> <span>點選左側日期即可查看當日行程詳情</span>
+                    </div>
+                </div>
+            `;
+        }
+    };
+
+    // 載入 Google 試算表行程
+    const loadEventsFromGoogleSheet = async () => {
+        if (!googleSheetTsvUrl) {
+            console.log('未設定 Google 試算表網址，使用預設行程資料。');
+            renderCalendar(currentYear, currentMonth);
+            triggerDefaultDateSelection();
+            return;
+        }
+
+        try {
+            const response = await fetch(googleSheetTsvUrl);
+            if (!response.ok) throw new Error('無法讀取試算表檔案');
+            const data = await response.text();
+            
+            // 解析 TSV 資料
+            const tempEvents = {};
+            const lines = data.split(/\r?\n/);
+            
+            // 從第二行開始讀取 (跳過第一行標頭)
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                
+                // 使用 Tab (\t) 分隔欄位
+                const cols = line.split('\t');
+                if (cols.length >= 4) {
+                    const date = cols[0].trim();  // YYYY-MM-DD
+                    const type = cols[1].trim();  // booked 或 temple
+                    const title = cols[2].trim(); // 行程名稱
+                    const time = cols[3].trim();  // 拍攝時間
+                    
+                    if (date && type && title) {
+                        if (!tempEvents[date]) {
+                            tempEvents[date] = [];
+                        }
+                        tempEvents[date].push({ type, title, time });
+                    }
+                }
+            }
+            
+            calendarEvents = tempEvents;
+            console.log('成功從 Google 試算表同步行程資料：', calendarEvents);
+        } catch (error) {
+            console.error('Google 試算表讀取出錯，使用本機備用行程：', error);
+            calendarEvents = { ...backupEvents };
+        } finally {
+            renderCalendar(currentYear, currentMonth);
+            triggerDefaultDateSelection();
+        }
+    };
+
+    // 月份切換按鈕事件
+    prevMonthBtn.addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+            currentMonth = 11;
+            currentYear--;
+        }
+        renderCalendar(currentYear, currentMonth);
+        selectedDateTitle.textContent = '請點選日期查看行程';
+        eventListContainer.innerHTML = `
+            <div class="event-item" style="border-left-color: #555;">
+                <div class="event-item-title">請選擇月曆中的日期</div>
+                <div class="event-item-time">
+                    <i class="fa-solid fa-mouse-pointer"></i> <span>點選左側日期即可查看當日行程詳情</span>
+                </div>
+            </div>
+        `;
+    });
+
+    nextMonthBtn.addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+            currentMonth = 0;
+            currentYear++;
+        }
+        renderCalendar(currentYear, currentMonth);
+        selectedDateTitle.textContent = '請點選日期查看行程';
+        eventListContainer.innerHTML = `
+            <div class="event-item" style="border-left-color: #555;">
+                <div class="event-item-title">請選擇月曆中的日期</div>
+                <div class="event-item-time">
+                    <i class="fa-solid fa-mouse-pointer"></i> <span>點選左側日期即可查看當日行程詳情</span>
+                </div>
+            </div>
+        `;
+    });
+
+    // 初始化日曆並載入行程（優先從試算表讀取）
+    loadEventsFromGoogleSheet();
+
 });

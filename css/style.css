@@ -135,11 +135,11 @@ body {
 }
 
 .btn-outline:hover {
-    background: rgba(212, 175, 55, 0.05);
-    color: var(--gold-light);
-    border-color: var(--gold-light);
+    background: linear-gradient(135deg, var(--gold) 0%, #b8932b 100%);
+    color: #060607;
+    border-color: var(--gold);
     transform: translateY(-2px);
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1);
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
 }
 
 .btn-full {
@@ -1176,38 +1176,17 @@ body {
     background: radial-gradient(circle at 100% 100%, rgba(6, 199, 85, 0.05) 0%, var(--bg-tertiary) 80%);
 }
 
-/* 社群網格 (2x2) */
-.social-chat-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.social-chat-grid .chat-card {
+/* 諮詢管道包裝 */
+.inquiry-channels-wrap {
+    display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-}
-
-.social-chat-grid .chat-card::before {
-    top: auto;
-    bottom: 0;
-    width: 100%;
-    height: 3px;
+    gap: 15px;
+    margin-bottom: 35px;
 }
 
 /* 各社群卡片獨特邊框與懸停顏色 */
 .ig-card::before { background: #E1306C; }
 .ig-card:hover { border-color: rgba(225, 48, 108, 0.6); box-shadow: 0 10px 25px rgba(225, 48, 108, 0.08); }
-
-.fb-card::before { background: #1877F2; }
-.fb-card:hover { border-color: rgba(24, 119, 242, 0.6); box-shadow: 0 10px 25px rgba(24, 119, 242, 0.08); }
-
-.yt-card::before { background: #FF0000; }
-.yt-card:hover { border-color: rgba(255, 0, 0, 0.6); box-shadow: 0 10px 25px rgba(255, 0, 0, 0.08); }
-
-.tiktok-card::before { background: #00f2fe; }
-.tiktok-card:hover { border-color: rgba(0, 242, 254, 0.6); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.08); }
 
 /* 卡片內部元素 */
 .chat-card-icon {
@@ -1220,9 +1199,6 @@ body {
 
 .line-card .chat-card-icon { color: #06C755; }
 .ig-card .chat-card-icon { color: #E1306C; }
-.fb-card .chat-card-icon { color: #1877F2; }
-.yt-card .chat-card-icon { color: #FF0000; }
-.tiktok-card .chat-card-icon { color: #f5f5f7; }
 
 .chat-card:hover .chat-card-icon {
     transform: scale(1.1);
@@ -1231,11 +1207,6 @@ body {
 .chat-card-info {
     margin-left: 20px;
     flex-grow: 1;
-}
-
-.social-chat-grid .chat-card-info {
-    margin-left: 0;
-    margin-top: 15px;
 }
 
 .chat-card-info h4 {
@@ -1268,6 +1239,66 @@ body {
     color: var(--gold);
     transform: translateX(3px);
 }
+
+/* 作品展示平台樣式 */
+.secondary-title {
+    margin-top: 35px;
+}
+
+.portfolio-channels-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.portfolio-channel-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(212, 175, 55, 0.12);
+    background: var(--bg-tertiary);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+}
+
+.portfolio-channel-card i {
+    font-size: 1.1rem;
+    transition: var(--transition-smooth);
+}
+
+.portfolio-channel-card span {
+    transition: var(--transition-smooth);
+}
+
+.portfolio-channel-card:hover {
+    transform: translateY(-3px);
+    color: var(--gold-light);
+}
+
+.yt-card-sm:hover {
+    border-color: rgba(255, 0, 0, 0.6);
+    box-shadow: 0 8px 20px rgba(255, 0, 0, 0.08);
+}
+.yt-card-sm:hover i { color: #FF0000; }
+
+.tiktok-card-sm:hover {
+    border-color: rgba(0, 242, 254, 0.6);
+    box-shadow: 0 8px 20px rgba(0, 242, 254, 0.08);
+}
+.tiktok-card-sm:hover i { color: #00f2fe; }
+
+.fb-card-sm:hover {
+    border-color: rgba(24, 119, 242, 0.6);
+    box-shadow: 0 8px 20px rgba(24, 119, 242, 0.08);
+}
+.fb-card-sm:hover i { color: #1877F2; }
 
 /* ==========================================================================
    頁尾 (Footer)
@@ -1504,6 +1535,267 @@ body {
 }
 
 /* ==========================================================================
+   行事曆區 (Calendar Section)
+   ========================================================================== */
+.calendar-section {
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.05);
+}
+
+.calendar-grid-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 40px;
+}
+
+.calendar-widget {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(212, 175, 55, 0.08);
+    border-radius: 4px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.08);
+}
+
+.calendar-month-title {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.calendar-nav-btn {
+    background: none;
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    color: var(--text-main);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.calendar-nav-btn:hover {
+    background: var(--gold);
+    color: #060607;
+    border-color: var(--gold);
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    margin-bottom: 15px;
+}
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    color: var(--text-main);
+    position: relative;
+    border: 1px solid transparent;
+    background: var(--bg-tertiary);
+}
+
+.calendar-day-cell:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: rgba(212, 175, 55, 0.25);
+}
+
+.calendar-day-cell.empty {
+    cursor: default;
+    opacity: 0;
+    pointer-events: none;
+    background: transparent;
+}
+
+.calendar-day-cell.today {
+    border-color: var(--gold);
+    font-weight: 700;
+    color: var(--gold);
+}
+
+.calendar-day-cell.active {
+    background: var(--gold) !important;
+    color: #060607 !important;
+    font-weight: 700;
+    border-color: var(--gold) !important;
+    box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
+}
+
+/* 點點事件標示 */
+.event-dot-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 6px;
+}
+
+.event-dot-indicator.booked {
+    background: var(--gold);
+}
+
+.event-dot-indicator.temple {
+    background: var(--red);
+}
+
+.calendar-day-cell.active .event-dot-indicator.booked {
+    background: #060607;
+}
+
+.calendar-day-cell.active .event-dot-indicator.temple {
+    background: #b32424;
+}
+
+/* 右側行程明細面板 */
+.calendar-events-panel {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(212, 175, 55, 0.08);
+    border-radius: 4px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 450px;
+}
+
+.calendar-events-panel .panel-title {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--text-main);
+    margin-bottom: 15px;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    line-height: 1.2;
+}
+
+.selected-date-display {
+    font-family: var(--font-serif);
+    font-size: 1.1rem;
+    color: var(--gold);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.event-list {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.event-item {
+    padding: 15px;
+    border-radius: 4px;
+    background: var(--bg-tertiary);
+    border-left: 4px solid #555;
+    animation: zoomIn 0.3s ease;
+}
+
+.event-item.booked {
+    border-left-color: var(--gold);
+}
+
+.event-item.temple {
+    border-left-color: var(--red);
+}
+
+.event-item.free {
+    border-left-color: #28a745;
+}
+
+.event-item-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.event-item-time {
+    font-size: 0.8rem;
+    color: var(--text-sub);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-item-time i {
+    color: var(--gold);
+}
+
+/* 圖例 */
+.calendar-legend {
+    display: flex;
+    gap: 20px;
+    border-top: 1px solid rgba(212, 175, 55, 0.08);
+    padding-top: 20px;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    color: var(--text-sub);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.legend-dot.booked {
+    background: var(--gold);
+}
+
+.legend-dot.temple {
+    background: var(--red);
+}
+
+.legend-dot.free {
+    background: #28a745;
+}
+
+/* ==========================================================================
    響應式斷點設計 (Responsive Media Queries)
    ========================================================================== */
 
@@ -1512,6 +1804,11 @@ body {
     .philosophy-grid {
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .calendar-grid-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
     
     .philosophy-image-container {
@@ -1718,7 +2015,7 @@ body {
         padding: 30px 20px;
     }
 
-    .social-chat-grid {
+    .portfolio-channels-grid {
         grid-template-columns: 1fr;
     }
 }
