@@ -427,9 +427,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 const cols = line.split('\t');
                 if (cols.length >= 4) {
                     const date = cols[0].trim();  // YYYY-MM-DD
-                    const type = cols[1].trim();  // booked 或 temple
+                    const typeRaw = cols[1].trim();  // 預約類型
                     const title = cols[2].trim(); // 行程名稱
                     const time = cols[3].trim();  // 拍攝時間
+                    
+                    // 將中文下拉選單值或英文代碼轉換為對應樣式
+                    let type = 'booked';
+                    if (typeRaw === '已預約檔期' || typeRaw === 'booked') {
+                        type = 'booked';
+                    } else if (typeRaw === '民俗繞境攝錄' || typeRaw === 'temple') {
+                        type = 'temple';
+                    }
                     
                     if (date && type && title) {
                         if (!tempEvents[date]) {
